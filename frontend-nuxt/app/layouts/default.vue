@@ -1,14 +1,14 @@
 <template>
   <header>
     <div class="header-container">
-      <NuxtLink href="/" class="header__logo">
+      <NuxtLink to="/" class="header__logo">
         <NuxtImg src="/img/logo.svg" alt="Hop & Barley Logo" />
         <p class="logo-text">Hop & Barley</p>
       </NuxtLink>
       <nav class="header__nav">
         <ul>
           <li>
-            <NuxtLink href="/">Products</NuxtLink>
+            <NuxtLink to="/">Products</NuxtLink>
           </li>
           <li><a href="#">Guides & Recipes</a></li>
           <li><a href="#">Community</a></li>

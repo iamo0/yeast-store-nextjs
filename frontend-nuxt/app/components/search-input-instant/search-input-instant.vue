@@ -26,17 +26,17 @@
 </script>
 
 <template>
-  <div className="search-input-wrapper">
+  <div class="search-input-wrapper">
     <input
       type="text"
       placeholder="Search by name, tagline, rating or price"
-      className="search-input"
+      class="search-input"
       :name="name"
       :value="value"
       @input="handleChange"
     />
-    <button className="search-button" aria-label="Search" disabled>
-      <i className="fa-solid fa-magnifying-glass"></i>
+    <button class="search-button" aria-label="Search" disabled>
+      <i class="fa-solid fa-magnifying-glass"></i>
     </button>
   </div>
 </template>

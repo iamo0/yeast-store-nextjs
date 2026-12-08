@@ -55,7 +55,7 @@ const SortDirectionName: readonly [SortDirection, string][] = Object.freeze([
 
 const DEFAULT_SORT_DIRECTION = SortDirection.NEW;
 
-const { data: products, status, error, pending } = await useFetch<Product[]>("/api/products", {
+const { data: products, error, pending } = await useFetch<Product[]>("/api/products", {
   query,
   watch: [query],
 });
@@ -90,12 +90,18 @@ const { data: products, status, error, pending } = await useFetch<Product[]>("/a
           </div>
         </div>
 
-        <div v-if="products === undefined || products.length === 0">
+        <div v-if="pending">
+          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 5em auto;">Загружаем&hellip;</p>
+        </div>
+        <div v-else-if="error !== undefined">
+          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 0 auto;">Произошла ошибка. Проверьте подключение и перезагрузите страницу.</p>
+        </div>
+        <div v-else-if="products === undefined || products.length === 0">
           <p style="color: darkgray; text-align: center; max-width: 25em; margin: 0 auto;">There are no products
             satisfying your request. Try to ease up your request by selecting less demading filters.</p>
         </div>
         <div v-else class="product-grid">
-          <NuxtLink v-for="p in products" :href="`/products/${p.id}`" class="product-card-link">
+          <NuxtLink v-for="p in products" :to="`/products/${p.id}`" :key="`product-link-${p.id}`" class="product-card-link">
             <div class="product-card">
               <NuxtImg :src="p.image" :alt="p.name" class="product-card__image" />
               <div class="product-card__info">

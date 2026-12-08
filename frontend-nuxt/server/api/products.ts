@@ -136,10 +136,6 @@ const INITIAL_DATA = Object.freeze([
 export default defineEventHandler((event) => {
   const query = getQuery(event);
 
-  if (query === null) {
-    return INITIAL_DATA;
-  }
-
   const search = ((query.search as string) ?? "").toLowerCase();
   const productType = query["product-type[]"] ?? [];
   const normalizedProductType = productType instanceof Array ? productType : [productType];
