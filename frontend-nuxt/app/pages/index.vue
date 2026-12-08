@@ -91,10 +91,10 @@ const { data: products, error, pending } = await useFetch<Product[]>("/api/produ
         </div>
 
         <div v-if="pending">
-          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 5em auto;">Загружаем&hellip;</p>
+          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 5em auto;">Loading&hellip;</p>
         </div>
         <div v-else-if="error !== undefined">
-          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 0 auto;">Произошла ошибка. Проверьте подключение и перезагрузите страницу.</p>
+          <p style="color: darkgray; text-align: center; max-width: 25em; margin: 0 auto;">Some error occured while loading the page. Please, check your internet connection and try reloading the page.</p>
         </div>
         <div v-else-if="products === undefined || products.length === 0">
           <p style="color: darkgray; text-align: center; max-width: 25em; margin: 0 auto;">There are no products
