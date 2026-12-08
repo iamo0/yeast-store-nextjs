@@ -81,7 +81,7 @@ const { data: products, status, error } = useFetch<Product[]>("/json/cart.json")
 
       <section className="products-area product-grid-section">
         <div className="search-sort-bar">
-          <!-- <SearchInputInstant name={SearchParam.SEARCH} /> -->
+          <SearchInputInstant :name="SearchParam.SEARCH" />
           <div className="sort-options">
             <SortButton v-for="([k, v]) in SortDirectionName"
               :key="`sort-direction-control-${k}`""
