@@ -33,7 +33,7 @@
       className="search-input"
       :name="name"
       :value="value"
-      @change="handleChange"
+      @input="handleChange"
     />
     <button className="search-button" aria-label="Search" disabled>
       <i className="fa-solid fa-magnifying-glass"></i>

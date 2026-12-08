@@ -1,7 +1,7 @@
-[
+const INITIAL_DATA = Object.freeze([
   {
     "id": "01",
-    "image":  "/img/products/citra_hops.jpg",
+    "image": "/img/products/citra_hops.jpg",
     "name": "Citra Hops",
     "price": {
       "value": 5.99,
@@ -13,7 +13,7 @@
   },
   {
     "id": "03",
-    "image":  "/img/products/safale_us05_yeast.jpg",
+    "image": "/img/products/safale_us05_yeast.jpg",
     "name": "SafAle US-05 Dry Ale Yeast",
     "price": {
       "value": 3.25,
@@ -25,7 +25,7 @@
   },
   {
     "id": "04",
-    "image":  "/img/products/cascade_hops.jpg",
+    "image": "/img/products/cascade_hops.jpg",
     "name": "Cascade Hops",
     "price": {
       "value": 7.49,
@@ -37,7 +37,7 @@
   },
   {
     "id": "05",
-    "image":  "/img/products/caramel_malt.jpg",
+    "image": "/img/products/caramel_malt.jpg",
     "name": "Caramel Malt 60L",
     "price": {
       "value": 3.00,
@@ -49,7 +49,7 @@
   },
   {
     "id": "06",
-    "image":  "/img/products/saaz_hops.jpg",
+    "image": "/img/products/saaz_hops.jpg",
     "name": "Saaz Hops",
     "price": {
       "value": 4.75,
@@ -61,7 +61,7 @@
   },
   {
     "id": "07",
-    "image":  "/img/products/pilsner_malt.jpg",
+    "image": "/img/products/pilsner_malt.jpg",
     "name": "Pilsner Malt",
     "price": {
       "value": 2.20,
@@ -73,7 +73,7 @@
   },
   {
     "id": "08",
-    "image":  "/img/products/imperial_yeast.jpg",
+    "image": "/img/products/imperial_yeast.jpg",
     "name": "Imperial Organic Yeast A07",
     "price": {
       "value": 8.99,
@@ -85,7 +85,7 @@
   },
   {
     "id": "09",
-    "image":  "/img/products/centennial_hops.jpg",
+    "image": "/img/products/centennial_hops.jpg",
     "name": "Centennial Hops",
     "price": {
       "value": 6.20,
@@ -97,7 +97,7 @@
   },
   {
     "id": "10",
-    "image":  "/img/products/mosaic_hops.jpg",
+    "image": "/img/products/mosaic_hops.jpg",
     "name": "Mosaic Hops",
     "price": {
       "value": 9.50,
@@ -109,7 +109,7 @@
   },
   {
     "id": "11",
-    "image":  "/img/products/ipa_kit.jpg",
+    "image": "/img/products/ipa_kit.jpg",
     "name": "West Coast IPA - All-Grain Kit",
     "price": {
       "value": 60,
@@ -121,7 +121,7 @@
   },
   {
     "id": "12",
-    "image":  "/img/products/unmalted_wheat.jpg",
+    "image": "/img/products/unmalted_wheat.jpg",
     "name": "Unmalted Wheat",
     "price": {
       "value": 1.80,
@@ -131,4 +131,54 @@
     "type": "adjunct",
     "rating": 4
   }
-]
+]);
+
+export default defineEventHandler((event) => {
+  const query = getQuery(event);
+
+  if (query === null) {
+    return INITIAL_DATA;
+  }
+
+  const search = ((query.search as string) ?? "").toLowerCase();
+  const productType = query["product-type[]"] ?? [];
+  const normalizedProductType = productType instanceof Array ? productType : [productType];
+  const sortDirection = query["sort"] ?? "new";
+
+  const found = INITIAL_DATA
+    .filter(function (p) {
+      return (
+        p.name.toLowerCase().includes(search) ||
+        p.tagline.toLowerCase().includes(search) ||
+        p.price.value.toString().toLowerCase().includes(search) ||
+        p.rating.toString().toLowerCase().includes(search)
+      );
+    })
+    .filter(function (p) {
+      return (
+        normalizedProductType.length === 0 ||
+        normalizedProductType.includes(p.type)
+      );
+    })
+    .sort(function (a, b) {
+      if (sortDirection === "new") {
+        return 0;
+      }
+
+      if (sortDirection === "price.asc") {
+        return a.price.value - b.price.value;
+      }
+
+      if (sortDirection === "price.desc") {
+        return b.price.value - a.price.value;
+      }
+
+      if (sortDirection === "rating") {
+        return b.rating - a.rating;
+      }
+
+      return 0;
+    });
+
+  return found;
+});
