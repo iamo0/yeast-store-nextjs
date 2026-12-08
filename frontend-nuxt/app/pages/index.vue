@@ -36,6 +36,22 @@ const ProductTypeName: readonly [ProductType, string][] = Object.freeze([
   [ProductType.ADJUNCT, "Adjunct"],
 ]);
 
+enum SortDirection {
+  NEW = "new",
+  PRICE_ASC = "price.asc",
+  PRICE_DESC = "price.desc",
+  RATING = "rating",
+}
+
+const SortDirectionName: readonly [SortDirection, string][] = Object.freeze([
+  [SortDirection.NEW, "New"],
+  [SortDirection.PRICE_ASC, "Price ascending"],
+  [SortDirection.PRICE_DESC, "Price descending"],
+  [SortDirection.RATING, "Rating"],
+]);
+
+const DEFAULT_SORT_DIRECTION = SortDirection.NEW;
+
 const { data: products, status, error } = useFetch<Product[]>("/json/cart.json");
 </script>
 
@@ -65,13 +81,16 @@ const { data: products, status, error } = useFetch<Product[]>("/json/cart.json")
 
       <section className="products-area product-grid-section">
         <div className="search-sort-bar">
-          <!-- <SearchInputInstant name={SearchParam.SEARCH} />
-          <div className="sort-options">{
-            SortDirectionName.map(([k, v]) =>
-            <SortButton key={`sort-direction-control-${k}`} name={SearchParam.SORT}
-              isDefault={k===DEFAULT_SORT_DIRECTION} value={k} label={v} />)
-            }
-          </div> -->
+          <!-- <SearchInputInstant name={SearchParam.SEARCH} /> -->
+          <div className="sort-options">
+            <SortButton v-for="([k, v]) in SortDirectionName"
+              :key="`sort-direction-control-${k}`""
+              :name="SearchParam.SORT"
+              :isDefault="k===DEFAULT_SORT_DIRECTION"
+              :value="k"
+              :label="v"
+            />
+          </div>
         </div>
 
         <div className="product-grid">
